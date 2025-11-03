@@ -37,12 +37,9 @@ public:
 	void SaveFile()
 	{
 		ofstream file_write("Students.txt", ios::app);
-		if (!file_write)
-		{
-			cout << "Error of opening file for writing!!!";
-		}
-
-		file_write << name << " " << surname << " " << age << " " << endl;
+		file_write << "Name: " << name
+			<< "Surname: " << surname
+			<< "Age: " << age << endl;
 		file_write.close();
 	}
 
@@ -50,12 +47,12 @@ public:
 	void LoadFile()
 	{
 		ifstream file_read("Students.txt");
-		if (!file_read)
+		while (!file_read.eof())
 		{
-			cout << "Error of opening file for reading!!!";
+			string temp;
+			file_read >> temp;
+			cout << temp << " ";
 		}
-
-		cout << "Name: " << name << "Surname: " << surname << "Age: " << age << endl;
 		file_read.close();
 	}
 };
@@ -66,6 +63,7 @@ int main()
 {
 	Student obj1("Ivan", "Ivanov", 19);
 	obj1.Print();
+	obj1.Input();
 	obj1.SaveFile();
 	obj1.LoadFile();
 }
